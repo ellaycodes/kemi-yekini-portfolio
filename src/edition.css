@@ -1046,6 +1046,57 @@ body {
   color: var(--ed-muted);
 }
 
+.ed-award-featured .ed-new {
+  margin-bottom: 8px;
+}
+
+.ed-award-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 10px;
+}
+
+.ed .ed-award-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ed-ink);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 100% 1px no-repeat;
+}
+
+.ed .ed-award-link:hover {
+  color: #8a6420;
+}
+
+/* Certificate in the pop-up: shown whole, never cropped */
+.ed-cert {
+  display: block;
+  margin-top: 28px;
+  box-shadow: 0 10px 30px rgba(14, 27, 48, 0.18);
+}
+
+.ed-cert img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ed-cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ed .ed-cert-actions .ed-chip {
+  margin-top: 0;
+}
+
 .ed-talks {
   margin-top: 20px;
 }
@@ -1396,6 +1447,78 @@ body {
   vertical-align: middle;
 }
 
+/* Honour badge at the front of the wire strip. Stays still while the strip scrolls. */
+.ed .ed-honour {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 4px 14px 4px 10px;
+  border: 1px solid rgba(212, 162, 76, 0.75);
+  background: rgba(212, 162, 76, 0.08);
+  color: var(--ed-paper);
+  font-size: 13px;
+  white-space: nowrap;
+  text-align: left;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.ed .ed-honour:hover,
+.ed .ed-honour:focus-visible {
+  background: var(--ed-accent);
+  border-color: var(--ed-accent);
+  color: var(--ed-navy);
+}
+
+.ed-honour-laurel {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: var(--ed-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+
+.ed-honour:hover .ed-honour-laurel,
+.ed-honour:focus-visible .ed-honour-laurel {
+  stroke: var(--ed-navy);
+}
+
+.ed-honour-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ed-accent);
+}
+
+.ed-honour:hover .ed-honour-status,
+.ed-honour:focus-visible .ed-honour-status {
+  color: var(--ed-navy);
+}
+
+.ed-honour-award {
+  font-family: var(--ed-serif);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.ed-honour-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(212, 162, 76, 0.45);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 /* "New" tag on the latest paper */
 .ed-new {
   display: inline-block;
@@ -1696,6 +1819,10 @@ body {
 
 /* ---------- Small screens ---------- */
 
+@media (max-width: 1200px) and (min-width: 901px) {
+  .ed-honour-cta-text { display: none; }
+}
+
 @media (max-width: 900px) {
   .ed-pin { min-height: 0; }
   .ed-herogrid { grid-template-columns: 1fr; gap: 32px; padding-top: 32px; padding-bottom: 24px; }
@@ -1757,7 +1884,12 @@ body {
   .ed-honours { grid-template-columns: 1fr; }
   .ed-atlas-legend { grid-template-columns: 1fr; }
   .ed-map { width: 170vw; transform: translateX(-46%); }
-  .ed-wire { font-size: 12px; }
+  .ed-wire { font-size: 12px; flex-wrap: wrap; row-gap: 10px; }
+  .ed .ed-honour { flex: 1 1 100%; white-space: normal; padding: 8px 12px 8px 10px; }
+  .ed-honour-award { flex: 1; font-size: 14px; line-height: 1.25; }
+  .ed-honour-cta-text { display: none; }
+  .ed-honour-cta { padding-left: 8px; }
+  .ed-honour-cta .ed-ico { width: 16px; height: 16px; }
   .ed-dl-long { display: none; }
   .ed-dl-short { display: inline; }
   .ed-talk { grid-template-columns: 1fr; }

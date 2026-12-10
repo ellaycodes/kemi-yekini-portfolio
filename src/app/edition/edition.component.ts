@@ -30,6 +30,7 @@ import {
   BANDS,
   HERO_STATS,
   MOMENTS,
+  NOMINATION,
   OPENALEX_AUTHOR,
   PATH,
   PROFILE_LINKS,
@@ -51,9 +52,11 @@ interface ModalView {
   href?: string;
   linkText?: string;
   cite?: Record<CiteStyle, FormattedCitation>;
+  /** Certificate pop-up: shown whole (not cropped), with a download of the original PDF. */
+  cert?: { img: string; alt: string; pdf: string; fileName: string; voteHref?: string };
 }
 
-type Open = { kind: 'pub' | 'story'; index: number } | null;
+type Open = { kind: 'pub' | 'story'; index: number } | { kind: 'award' } | null;
 
 const H_INDEX_KEY = makeStateKey<number>('edition-h-index');
 const AWARDS_KEY = makeStateKey<Award[]>('edition-awards');
@@ -143,6 +146,7 @@ export class Edition implements OnInit, OnDestroy {
     return Number.isNaN(published.getTime()) || Date.now() - published.getTime() > tenMonths ? '' : p.year;
   });
   readonly moments = MOMENTS;
+  readonly nomination = NOMINATION;
   readonly links = PROFILE_LINKS;
   readonly tiles = TILES;
 
@@ -187,6 +191,22 @@ export class Edition implements OnInit, OnDestroy {
   readonly modal = computed<ModalView | null>(() => {
     const o = this.open();
     if (!o) return null;
+    if (o.kind === 'award') {
+      const n = NOMINATION;
+      return {
+        eyebrow: `${n.programme} · ${n.year}`,
+        title: n.award,
+        meta: n.when,
+        body: n.body,
+        cert: {
+          img: n.certImg,
+          alt: n.certAlt,
+          pdf: n.certPdf,
+          fileName: 'Kemi Yekini - Nomination Certificate - Birmingham Excellence Award 2026-27.pdf',
+          voteHref: n.voteHref,
+        },
+      };
+    }
     if (o.kind === 'pub') {
       const p = PUBLICATIONS[o.index];
       return {
@@ -461,6 +481,10 @@ export class Edition implements OnInit, OnDestroy {
 
   openStory(index: number): void {
     this.show({ kind: 'story', index });
+  }
+
+  openAward(): void {
+    this.show({ kind: 'award' });
   }
 
   private show(o: Open): void {
