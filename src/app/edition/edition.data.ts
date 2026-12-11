@@ -304,7 +304,7 @@ export const RESEARCH_COLUMNS = [
     heading: 'Editorial',
     items: [
       'Editor-in-chief, ICTACT Journal on Management Studies',
-      'Associate Editor, African Accounting and Finance Association',
+      'Co-editor-in-chief, African Accounting and Finance Journal',
       'Editorial board, Advances in Environmental Accounting and Management',
       'Reviewer for Accounting, Auditing & Accountability Journal, Critical Perspectives on Accounting and Accounting Forum',
     ],
