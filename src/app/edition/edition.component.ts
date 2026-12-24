@@ -202,7 +202,7 @@ export class Edition implements OnInit, OnDestroy {
           img: n.certImg,
           alt: n.certAlt,
           pdf: n.certPdf,
-          fileName: 'Kemi Yekini - Nomination Certificate - Birmingham Excellence Award 2026-27.pdf',
+          fileName: 'Kemi Yekini - Finalist Certificate - Birmingham Excellence Award 2026-27.pdf',
           voteHref: n.voteHref,
         },
       };

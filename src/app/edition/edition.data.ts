@@ -454,25 +454,25 @@ export const TWINKLES: { x: number; y: number; d: number; t: number }[] = [{"x":
  * `status` and the text here (and drop `voteHref` once voting closes).
  */
 export const NOMINATION = {
-  status: 'Nominated',
+  status: 'Finalist',
   award: 'Women in Education Leadership Award',
   programme: 'Birmingham Excellence Award',
   year: '2026-27',
-  when: 'Nominated December 2026',
+  when: 'Finalist, December 2026',
   body: [
-    'Kemi has been nominated for the Women in Education Leadership Award at the Birmingham Excellence Award 2026-27.',
-    'Public voting is open now. It is followed by the judges’ shortlist and the awards ceremony in Birmingham on 13 January 2027.',
+    'Kemi is a finalist for the Women in Education Leadership Award at the Birmingham Excellence Award 2026-27.',
+    'The People’s Choice public vote is open now. The awards ceremony is in Birmingham on 13 January 2027.',
   ],
-  certImg: '/assets/kemi-yekini-nomination-certificate-2026-27.webp',
-  certPdf: '/assets/kemi-yekini-nomination-certificate-2026-27.pdf',
+  certImg: '/assets/kemi-yekini-finalist-certificate-2026-27.webp',
+  certPdf: '/assets/kemi-yekini-finalist-certificate-2026-27.pdf',
   certAlt:
-    'Certificate of nomination presented to Kemi Yekini, Professor of Accounting, Aston University, for the Women in Education Leadership Award, Birmingham Excellence Award 2026-27.',
+    'Finalist certificate presented to Kemi Yekini, Professor of Accounting, Aston University, recognised as a finalist in the Women in Education Leadership Award, Birmingham Excellence Award 2026-27.',
   voteHref: 'https://www.birminghamexcellenceaward.com/vote/n/839387',
 };
 
 /** Items for the slow wire strip under the masthead. The h-index line is filled in live. */
 export const WIRE_ITEMS = [
-  'Nominated for the Women in Education Leadership Award, Birmingham Excellence Award 2026-27',
+  'Finalist, Women in Education Leadership Award, Birmingham Excellence Award 2026-27',
   'Latest paper, in Abacus: “Clarity and Conciseness of Financial Narrative Disclosures”',
   '{hIndex}',
   '1,260 citations on Google Scholar',

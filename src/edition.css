@@ -27,6 +27,8 @@ body {
   font-size: 17px;
   line-height: 1.6;
   letter-spacing: 0;
+  /* Slide-in rows start off the right edge; unclipped they widen the page on phones. */
+  overflow-x: clip;
 }
 
 .ed p {
